@@ -14,6 +14,23 @@ const response = document.getElementById("response");
 const music = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 const noBtn = document.getElementById("noBtn");
+const card = document.querySelector(".card");
+
+// Subtle 3D tilt for desktop devices
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  card.addEventListener("pointermove", event => {
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    card.style.transform =
+      `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateZ(0)`;
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+}
 
 // Page navigation
 function showPage(pageToShow) {
