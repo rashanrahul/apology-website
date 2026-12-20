@@ -16,6 +16,10 @@ const musicBtn = document.getElementById("musicBtn");
 const noBtn = document.getElementById("noBtn");
 const card = document.querySelector(".card");
 
+window.addEventListener("load", () => {
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+});
+
 // Subtle 3D tilt for desktop devices
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
   card.addEventListener("pointermove", event => {
